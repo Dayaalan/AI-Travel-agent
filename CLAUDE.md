@@ -4,12 +4,17 @@ Behavioral guidelines for working in this repo. For trivial tasks (typos, obviou
 
 ## Project Context
 
-<!-- Fill these in. Claude can't infer them reliably. -->
-- **What this is:** <one-line description>
-- **Stack:** <language, framework, DB>
-- **Run tests:** `<command>`
-- **Run linter/formatter:** `<command>`
-- **Run the app:** `<command>`
+## Project Context
+- **What this is:** AI travel agent: start, destination, duration, budget → full trip plan
+- **Stack:** Next.js + React (TypeScript), FastAPI, PostgreSQL (Supabase), Supabase Auth (email/phone OTP), Claude API, Google Maps Places API
+- **Run backend:** `uvicorn main:app --reload`
+- **Run frontend:** `npm run dev`
+- **Run tests:** `pytest`
+
+## Project-Specific Rules
+- Build one stage at a time; no auth or reviews until trip planning works
+- All Claude calls live in `ai.py`
+- Secrets only in `.env`, never committed
 
 ## 1. Think Before Coding
 
