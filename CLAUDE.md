@@ -2,7 +2,7 @@
 
 Behavioral guidelines for working in this repo. For trivial tasks (typos, obvious one-liners), use judgment and skip the ceremony.
 
-## Project Context
+
 
 ## Project Context
 - **What this is:** AI travel agent: start, destination, duration, budget → full trip plan
