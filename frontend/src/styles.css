@@ -1,0 +1,659 @@
+/* System fonts only: nothing extra to download. Bahnschrift ships with Windows. */
+:root {
+  --sea: #0b4f55;
+  --ink: #14213d;
+  --board: #ffc914;
+  --paper: #ffffff;
+  --mist: #edf3f2;
+  --line: #cfdddb;
+  --muted: #52606d;
+  --ok: #176b39;
+  --over: #a82f24;
+  --travel: #0b7a75;
+  --stay: #14213d;
+  --food: #e07a10;
+  --activities: #3a7bd5;
+  --other: #8a949c;
+  --display: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--mist);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.75rem;
+  margin-bottom: 18px;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--sea);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--board);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(1080px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Header and form */
+.hero {
+  background: var(--sea);
+  color: var(--paper);
+  padding: 28px 0 116px;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  align-items: end;
+  column-gap: 48px;
+}
+
+.brand {
+  grid-column: 1 / -1;
+}
+
+.featured {
+  position: relative;
+  color: var(--ink);
+}
+
+.featured .photo {
+  border: 6px solid var(--paper);
+  border-radius: 14px;
+}
+
+.featured > p {
+  position: absolute;
+  left: -20px;
+  bottom: 18px;
+  max-width: calc(100% - 40px);
+  padding: 4px 20px;
+  font: 700 2rem/1.2 var(--display);
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+  background: var(--board);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+}
+
+.brand {
+  font: 700 1.1rem var(--display);
+  color: var(--board);
+  margin-bottom: 48px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  font-stretch: condensed;
+  line-height: 1;
+  max-width: 15ch;
+  margin-bottom: 16px;
+}
+
+.hero h1 + p {
+  font-size: 1.1rem;
+  max-width: 50ch;
+}
+
+.trip-form {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 0.6fr 0.8fr 1.1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: -64px;
+  padding: 20px;
+  background: var(--paper);
+  border-radius: 14px;
+  border-bottom: 6px solid var(--board);
+  box-shadow: 0 18px 36px -24px rgb(11 79 85 / 0.6);
+  scroll-margin-top: 16px;
+}
+
+.trip-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
+
+input:user-invalid {
+  border-color: var(--over);
+}
+
+.trip-form button {
+  height: 46px;
+  min-width: 12.5rem;
+  padding: 0 22px;
+  font: 700 1.1rem var(--display);
+  color: var(--ink);
+  background: var(--board);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trip-form button:hover {
+  background: #f0b800;
+}
+
+.trip-form button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+main > section,
+.plan > section {
+  margin-top: 56px;
+}
+
+.results {
+  display: flow-root;
+  scroll-margin-top: 16px;
+}
+
+/* Reserve a screen of space, so the page doesn't jump when the plan arrives. */
+.results[data-status='loading'],
+.results[data-status='done'] {
+  min-height: 100vh;
+}
+
+/* Photos */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d6e4e2;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  background: rgb(255 255 255 / 0.9);
+  border-radius: 4px;
+}
+
+.photo-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  color: var(--sea);
+  font-weight: 600;
+}
+
+/* Examples */
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.examples button {
+  display: grid;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.examples strong {
+  font: 700 1.5rem var(--display);
+}
+
+.examples button:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--board);
+  text-decoration-thickness: 4px;
+}
+
+.examples span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Loading and errors */
+.loading {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.track {
+  position: relative;
+  height: 24px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 16px);
+  border-block: 3px solid var(--sea);
+}
+
+/* Moves with transform only, so it stays smooth. */
+.runner {
+  width: 100%;
+  animation: ride 2.4s ease-in-out infinite alternate;
+}
+
+.runner span {
+  display: block;
+  width: 56px;
+  height: 18px;
+  background: var(--board);
+  border: 2px solid var(--ink);
+  border-radius: 4px 10px 10px 4px;
+}
+
+@keyframes ride {
+  to {
+    transform: translateX(calc(100% - 56px));
+  }
+}
+
+.stations {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 8px 24px;
+  font: 700 1.2rem var(--display);
+}
+
+.error {
+  margin-top: 40px;
+  padding: 16px 20px;
+  color: var(--over);
+  background: #fdeceb;
+  border: 1.5px solid #f1b9b3;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Destination board: styled like an Indian railway station sign */
+.plan {
+  margin-top: 40px;
+}
+
+.arrival .photo {
+  aspect-ratio: 21 / 9;
+  border-radius: 14px;
+}
+
+.arrival figcaption,
+.featured figcaption {
+  top: 8px;
+  bottom: auto;
+}
+
+.sign {
+  position: relative;
+  width: fit-content;
+  min-width: min(420px, 100% - 32px);
+  max-width: calc(100% - 32px);
+  margin: -64px auto 0;
+  padding: 14px 32px 12px;
+  text-align: center;
+  background: var(--board);
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sign h2 {
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
+  font-stretch: condensed;
+  line-height: 1;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.sign p {
+  font-weight: 600;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+/* Budget */
+.budget {
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+
+.budget h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.budget-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.total {
+  font: 700 3.2rem/1.1 var(--display);
+}
+
+.verdict {
+  padding: 8px 18px;
+  font: 700 1.35rem var(--display);
+  color: var(--paper);
+  border-radius: 999px;
+}
+
+.verdict.ok {
+  background: var(--ok);
+}
+
+.verdict.over {
+  background: var(--over);
+}
+
+.meter {
+  position: relative;
+  display: flex;
+  height: 18px;
+  margin-block: 20px 14px;
+  background: var(--mist);
+  border-radius: 4px;
+}
+
+.fill {
+  height: 100%;
+}
+
+.limit {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--over);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.travel {
+  background: var(--travel);
+}
+
+.stay {
+  background: var(--stay);
+}
+
+.food {
+  background: var(--food);
+}
+
+.activities {
+  background: var(--activities);
+}
+
+.other {
+  background: var(--other);
+}
+
+.advice {
+  margin-top: 16px;
+  color: var(--over);
+  font-weight: 600;
+}
+
+/* Places and stays */
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px 22px;
+}
+
+.places li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.places .photo {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.places a {
+  margin-top: auto;
+}
+
+.stays {
+  display: grid;
+  gap: 16px;
+}
+
+.stays li {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+
+.stays li > div {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 4px;
+}
+
+.price strong {
+  font: 700 1.5rem var(--display);
+}
+
+/* Itinerary */
+.days > li {
+  position: relative;
+  padding: 0 0 32px 32px;
+}
+
+/* Timeline line and dot */
+.days > li::before,
+.days > li::after {
+  content: '';
+  position: absolute;
+}
+
+.days > li::before {
+  top: 4px;
+  left: 1px;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  background: var(--board);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.days > li::after {
+  top: 4px;
+  bottom: 0;
+  left: 7px;
+  width: 3px;
+  background: var(--sea);
+}
+
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.day-head h4 span {
+  color: var(--sea);
+  margin-right: 8px;
+}
+
+.day-head > strong {
+  font: 700 1.25rem var(--display);
+  white-space: nowrap;
+}
+
+.days ul {
+  background: var(--paper);
+  border-radius: 10px;
+}
+
+.days ul li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+}
+
+.days ul li + li {
+  border-top: 1px solid var(--mist);
+}
+
+.cost {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.notes p {
+  max-width: 70ch;
+  white-space: pre-line;
+}
+
+footer {
+  margin-block: 64px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .hero .wrap {
+    display: block;
+  }
+
+  .featured {
+    display: none;
+  }
+
+  .trip-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trip-form button {
+    grid-column: 1 / -1;
+  }
+
+  .examples {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .trip-form .wide {
+    grid-column: 1 / -1;
+  }
+
+  .arrival .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .stays li {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
